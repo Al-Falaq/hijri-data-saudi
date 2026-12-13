@@ -1,0 +1,22 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "references": {
+    "locale": {
+      "repository": "Al-Falaq/locale",
+      "branch": "main",
+      "description": "Optional al-falaq/locale package: FormatsLabels implementations, seed label packs, numbering systems, fallback policy and community-pack bo
+undary. Use for localization, RTL, numeral or formatter work."
+    },
+    "al-falaq": {
+      "repository": "Al-Falaq/al-falaq",
+      "branch": "main",
+      "description": "Core al-falaq library, Islamic astronomy library. No clock, no intl, stateless"
+    },
+    "laravel": {
+      "repository": "Al-Falaq/laravel",
+      "branch": "main",
+      "description": "Laravel wrapper/bridge for al-falaq core: service bindings, facades and helper classes for prayer times, Qibla, Sunnah markers, crescent vi
+sibility and Hijri dates. Configuration and clock wiring only; no framework types in core src. Use for Laravel integration and bridge-seam work."
+    }
+  }
+}
