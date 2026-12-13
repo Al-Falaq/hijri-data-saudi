@@ -1,0 +1,17 @@
+Attribution — CC BY 4.0
+
+Umm al-Qura Hijri month starts, 1446-1450 AH.
+
+Source: HijriLive (https://hijrilive.com), taken from the Umm al-Qura calendar
+service of King Abdulaziz City for Science and Technology (KACST),
+https://umqserv.kacst.gov.sa/, read 2026-11-20.
+
+Dataset: DOI 10.5281/zenodo.24380406
+Upstream commit: e508b5fe8df3ec49b06add215530abc93db21233
+
+Modifications in this package: converted the published month rows into an inert
+PHP readonly month-start table, appended a sentinel month start, and computed a
+SHA-256 digest over the canonical starts. No values were changed.
+
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+See LICENSE for the full licence text.

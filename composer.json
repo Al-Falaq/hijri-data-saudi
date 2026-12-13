@@ -1,0 +1,60 @@
+{
+    "name": "al-falaq/hijri-data-saudi",
+    "description": "Official KACST Umm al-Qura Hijri month starts (1446-1450 AH) for al-falaq.",
+    "keywords": ["islam", "hijri", "umm-al-qura", "calendar", "kacst", "al-falaq"],
+    "type": "library",
+    "license": "CC-BY-4.0",
+    "authors": [
+        {
+            "name": "Al-Falaq maintainers",
+            "homepage": "https://github.com/Al-Falaq"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "al-falaq/al-falaq": "^0.6.0 || dev-main@dev"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.0",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "AlFalaq\\Data\\Hijri\\Saudi\\": "src/"
+        },
+        "exclude-from-classmap": [
+            "data/",
+            "tests/"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AlFalaq\\Data\\Hijri\\Saudi\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.2.0"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "scripts": {
+        "lint": "find src tests tools -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs-fix": "php-cs-fixer fix",
+        "stan": "phpstan analyse --memory-limit=1G",
+        "test": "phpunit",
+        "test-unit": "phpunit --no-coverage",
+        "regenerate": "php tools/regenerate.php",
+        "ci": [
+            "@lint",
+            "@cs",
+            "@stan",
+            "@test"
+        ]
+    }
+}

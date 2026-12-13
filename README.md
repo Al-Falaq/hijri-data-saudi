@@ -1,2 +1,70 @@
-# hijri-data-saudi
-Official KACST Umm al-Qura Hijri month starts (1446-1450 AH), CC BY 4.0, for al-falaq.
+# al-falaq/hijri-data-saudi
+
+Official Umm al-Qura Hijri month starts for `al-falaq/al-falaq`, 1446–1450 AH
+(2024-07-07 to 2029-05-13). This is a separately licensed data package: the
+core's shipped `uqu` calendar stays a **generated table** and is never renamed
+or silently replaced by this dataset.
+
+## Source, identity and licence
+
+| Fact | Value |
+|---|---|
+| Authority | King Abdulaziz City for Science and Technology (KACST), Saudi Arabia |
+| Primary source | `umqserv.kacst.gov.sa`, read 2026-11-20 |
+| Dataset snapshot | [DOI 10.5281/zenodo.24380406](https://doi.org/10.5281/zenodo.24380406), upstream commit `e508b5fe8df3ec49b06add215530abc93db21233` |
+| Publisher/owner | HijriLive (hijrilive.com); data package maintained by the Al-Falaq maintainers |
+| Licence | [CC BY 4.0](LICENSE) — attribution required; see [NOTICE](NOTICE) |
+| Dataset id | `hijri.dataset.umm_al_qura.saudi.v1` (revision 1) |
+| Calendar key | `uqu_saudi` — deliberately not `uqu` |
+| Coverage | `OFFICIAL_TABLE` (authority `saudi`) |
+| Effective date | 1446-01-01 AH / 2024-07-07 |
+| Span | 1446-01..1450-12 AH (2024-07-07..2029-05-13) |
+| Digest | `6503427365a108c823d3c024d2e5c7baf68d3ebf1432984b7543365dca58050b` |
+
+The digest is `sha256` of the newline-joined ISO month starts (60 starts plus a
+sentinel, `12n + 1` entries). It proves the array matches **this package's own**
+data — it is an integrity check, **not authenticity**. Signing, release
+verification and rollback identity belong to the P3 supply-chain workstream.
+
+## Usage
+
+Selection is explicit. The core registry does not contain this dataset until
+the caller registers it:
+
+```php
+use AlFalaq\AlFalaq\Hijri\Services\CalendarRegistry;
+use AlFalaq\AlFalaq\Hijri\Strategies\MonthStartTableCalendar;
+use AlFalaq\Data\Hijri\Saudi\SaudiMonthStartTable;
+
+$id = 'hijri.dataset.umm_al_qura.saudi.v1';
+$registry = CalendarRegistry::default()
+    ->with($id, new MonthStartTableCalendar(new SaudiMonthStartTable()));
+$calendar = $registry->get($id);
+```
+
+There is no silent fallback from the generated `uqu` table, and dates outside
+the stated span raise `HijriOutOfRangeException` rather than extrapolating.
+Caller `OffsetStore` corrections still take precedence over the table date.
+
+## Accuracy and policy facts
+
+This is KACST's **calculated civil calendar**. Religious dates announced after
+moon sighting (Ramadan, Shawwal, Dhu al-Hijjah) can differ by one day; such a
+disagreement is an authority policy fact, not a tolerance failure or a bug.
+A Hijri day begins at sunset — this table counts Gregorian midnight-to-midnight
+days, as the core converter does.
+
+## Development
+
+```sh
+composer install
+composer ci
+composer regenerate   # rebuild src/Internal/SaudiStarts.php from the pinned snapshot
+```
+
+`composer regenerate` reads `data/umm-al-qura-hijri-months-1446-1450.json`,
+appends the sentinel, validates whole Hijri years and 29/30-day months, and
+recomputes the digest. No network access is needed to regenerate. This repo
+does not change core files: `AlFalaq\Data\Hijri\*` and `manifest_key.*` stay
+`reserved` in the core inventory until the PR 9 integration step. The package
+is not tagged in this PR; release tagging is release-prep work.
