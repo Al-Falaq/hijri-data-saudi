@@ -6,7 +6,9 @@ namespace AlFalaq\Data\Hijri\Saudi\Tests;
 
 use AlFalaq\AlFalaq\Hijri\Contracts\HijriCalendar;
 use AlFalaq\AlFalaq\Hijri\Contracts\OffsetStore;
+use AlFalaq\AlFalaq\Hijri\Data\MabimsMonthStartTable;
 use AlFalaq\AlFalaq\Hijri\Enums\CalendarCoverage;
+use AlFalaq\AlFalaq\Hijri\Enums\MabimsCountry;
 use AlFalaq\AlFalaq\Hijri\Exceptions\HijriOutOfRangeException;
 use AlFalaq\AlFalaq\Hijri\Services\CalendarRegistry;
 use AlFalaq\AlFalaq\Hijri\Services\GregorianToHijriConverter;
@@ -19,6 +21,7 @@ use AlFalaq\AlFalaq\SharedKernel\ValueObjects\CivilDate;
 use AlFalaq\AlFalaq\SharedKernel\ValueObjects\Coordinates;
 use AlFalaq\Data\Hijri\Saudi\SaudiMonthStartTable;
 use AlFalaq\Data\Hijri\Saudi\Tests\Support\Snapshot;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class SaudiMonthStartTableTest extends TestCase
@@ -91,6 +94,50 @@ final class SaudiMonthStartTableTest extends TestCase
             self::fail('Registry must return the table-backed calendar.');
         }
         self::assertSame($id, $resolved->manifest()->datasetId);
+    }
+
+    public function testManifestKeysStayOffTheOutcomeWireShape(): void
+    {
+        $calendar = new MonthStartTableCalendar(new SaudiMonthStartTable());
+        $outcome = GregorianToHijriConverter::default()->convertWithMetadata(
+            new \DateTimeImmutable('2027-02-08 12:00:00', new \DateTimeZone('UTC')),
+            $calendar,
+        );
+        $payload = $outcome->toArray();
+
+        self::assertSame(['result', 'metadata'], array_keys($payload));
+        self::assertArrayNotHasKey('dataset_id', $payload);
+        self::assertArrayNotHasKey('effective_date', $payload);
+        self::assertArrayNotHasKey('revision', $payload);
+    }
+
+    /**
+     * @return array<int, array{int, string, string}>
+     */
+    public static function disagreementCases(): array
+    {
+        return [
+            '1446' => [1446, '2025-03-01', '2025-03-02'],
+            '1447' => [1447, '2026-02-18', '2026-02-19'],
+        ];
+    }
+
+    #[DataProvider('disagreementCases')]
+    public function testOneDayDisagreementWithAnotherAuthorityIsAPolicyFact(
+        int $year,
+        string $saudiIso,
+        string $mabimsIso,
+    ): void {
+        $saudi = new MonthStartTableCalendar(new SaudiMonthStartTable());
+        $mabims = new MonthStartTableCalendar(new MabimsMonthStartTable(MabimsCountry::MY));
+
+        $saudiDate = $saudi->toGregorian(new HijriDate($year, 9, 1))->isoformat();
+        $mabimsDate = $mabims->toGregorian(new HijriDate($year, 9, 1))->isoformat();
+
+        self::assertSame($saudiIso, $saudiDate);
+        self::assertSame($mabimsIso, $mabimsDate);
+        self::assertSame(1, (int) (new \DateTimeImmutable($saudiDate))
+            ->diff(new \DateTimeImmutable($mabimsDate))->days);
     }
 
     public function testSunsetFrameMovesTheEffectiveCivilDate(): void

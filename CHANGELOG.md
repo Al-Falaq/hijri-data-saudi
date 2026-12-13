@@ -7,5 +7,6 @@
 - `SaudiMonthStartTable` implements the core `MonthStartTable` port with an
   official-table manifest (`hijri.dataset.umm_al_qura.saudi.v1`), effective date
   and integrity digest.
-- Pinned regeneration command, validation/rejection, range, sunset-frame and
-  offset-precedence tests. No core files or golden rows changed.
+- Pinned regeneration command, update cadence, validation/rejection, range,
+  sunset-frame, offset-precedence, outcome-wire-shape and documented one-day
+  disagreement examples. No core files or golden rows changed.

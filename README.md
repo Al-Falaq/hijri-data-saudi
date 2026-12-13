@@ -20,6 +20,7 @@ or silently replaced by this dataset.
 | Effective date | 1446-01-01 AH / 2024-07-07 |
 | Span | 1446-01..1450-12 AH (2024-07-07..2029-05-13) |
 | Digest | `6503427365a108c823d3c024d2e5c7baf68d3ebf1432984b7543365dca58050b` |
+| Update cadence | Review on each authority revision and at least annually before Ramadan; regenerate from a fresh KACST read and a new snapshot commit. No automatic updates or silent extrapolation. |
 
 The digest is `sha256` of the newline-joined ISO month starts (60 starts plus a
 sentinel, `12n + 1` entries). It proves the array matches **this package's own**
@@ -51,8 +52,18 @@ Caller `OffsetStore` corrections still take precedence over the table date.
 This is KACST's **calculated civil calendar**. Religious dates announced after
 moon sighting (Ramadan, Shawwal, Dhu al-Hijjah) can differ by one day; such a
 disagreement is an authority policy fact, not a tolerance failure or a bug.
-A Hijri day begins at sunset — this table counts Gregorian midnight-to-midnight
-days, as the core converter does.
+
+Concrete examples against the core's shipped MABIMS Malaysia generated table,
+both for 1 Ramadan:
+
+| Hijri year | KACST civil (this package) | MABIMS Malaysia | Difference |
+|---|---|---|---|
+| 1446 | 2025-03-01 | 2025-03-02 | 1 day |
+| 1447 | 2026-02-18 | 2026-02-19 | 1 day |
+
+These are cross-authority policy differences, not a numeric drift to be
+"fixed". A Hijri day begins at sunset — this table counts Gregorian
+midnight-to-midnight days, as the core converter does.
 
 ## Development
 
