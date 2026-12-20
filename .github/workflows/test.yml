@@ -23,6 +23,10 @@ jobs:
       - run: composer install --no-progress
       - run: composer validate --strict --no-check-publish
       - run: composer ci
+      - name: Verify release manifest
+        run: php tools/verify_manifest.php release-manifest.json
+      - name: Validate SBOM
+        run: php -r 'json_decode((string) file_get_contents("sbom.json"), true, 512, JSON_THROW_ON_ERROR);'
 
   test:
     strategy:
@@ -37,4 +41,6 @@ jobs:
           extensions: date
           coverage: none
       - run: composer install --no-progress
+      - name: Verify release manifest
+        run: php tools/verify_manifest.php release-manifest.json
       - run: composer test
