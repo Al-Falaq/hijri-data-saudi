@@ -1,0 +1,51 @@
+{
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.5",
+    "version": 1,
+    "metadata": {
+        "component": {
+            "type": "library",
+            "bom-ref": "pkg:composer/al-falaq/hijri-data-saudi@0.1.0",
+            "name": "al-falaq/hijri-data-saudi",
+            "version": "0.1.0",
+            "description": "Official KACST Umm al-Qura Hijri month starts (1446-1450 AH) for al-falaq.",
+            "purl": "pkg:composer/al-falaq/hijri-data-saudi@0.1.0",
+            "supplier": {
+                "name": "Al-Falaq maintainers (al-falaq core team)",
+                "url": ["https://github.com/Al-Falaq"]
+            },
+            "licenses": [
+                { "license": { "id": "CC-BY-4.0" } }
+            ],
+            "properties": [
+                { "name": "alfalaq:dataset_id", "value": "hijri.dataset.umm_al_qura.saudi.v1" },
+                { "name": "alfalaq:dataset_owner", "value": "Al-Falaq maintainers (al-falaq core team)" },
+                { "name": "alfalaq:release_manifest", "value": "release-manifest.json" },
+                { "name": "alfalaq:attestation", "value": "signed GitHub Release tag v0.2.0 of Al-Falaq/hijri-data-saudi" }
+            ]
+        }
+    },
+    "components": [
+        {
+            "type": "library",
+            "bom-ref": "pkg:composer/al-falaq/al-falaq@0.6.0",
+            "name": "al-falaq/al-falaq",
+            "version": "0.6.0",
+            "description": "Offline, zero-dependency PHP library for Islamic astronomy.",
+            "purl": "pkg:composer/al-falaq/al-falaq@0.6.0",
+            "licenses": [
+                { "license": { "id": "MIT" } }
+            ]
+        }
+    ],
+    "dependencies": [
+        {
+            "ref": "pkg:composer/al-falaq/hijri-data-saudi@0.1.0",
+            "dependsOn": ["pkg:composer/al-falaq/al-falaq@0.6.0"]
+        },
+        {
+            "ref": "pkg:composer/al-falaq/al-falaq@0.6.0",
+            "dependsOn": []
+        }
+    ]
+}

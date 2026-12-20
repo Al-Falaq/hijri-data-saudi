@@ -44,6 +44,28 @@ for ($i = 1; $i < count($starts); $i++) {
 }
 
 $digest = hash('sha256', implode("\n", $starts));
+
+// The signed manifest is the pinned identity of this table. If a fresh read
+// changes any value, a new revision must be published rather than silently
+// rewriting the table under the old digest.
+$manifestPath = $root . '/release-manifest.json';
+if (is_file($manifestPath)) {
+    $manifestRaw = file_get_contents($manifestPath);
+    if ($manifestRaw === false) {
+        throw new RuntimeException('Release manifest is unreadable.');
+    }
+    $manifest = json_decode($manifestRaw, true, 512, JSON_THROW_ON_ERROR);
+    if (! is_array($manifest)
+        || ! isset($manifest['values'], $manifest['digest'])
+        || ! is_array($manifest['values'])
+        || ! is_string($manifest['digest'])
+        || $manifest['values'] !== $starts
+        || ! hash_equals($manifest['digest'], $digest)
+    ) {
+        throw new RuntimeException('Release manifest values/digest drifted from the regenerated table; publish a new dataset revision.');
+    }
+}
+
 $lines = "<?php\n\ndeclare(strict_types=1);\n\nnamespace AlFalaq\\Data\\Hijri\\Saudi\\Internal;\n\n";
 $lines .= "/**\n * @internal Generated from the pinned KACST snapshot; run `composer regenerate`.\n */\n";
 $lines .= "final class SaudiStarts\n{\n    /** @var non-empty-list<string> */\n    public const STARTS = [\n";

@@ -21,11 +21,14 @@ or silently replaced by this dataset.
 | Span | 1446-01..1450-12 AH (2024-07-07..2029-05-13) |
 | Digest | `6503427365a108c823d3c024d2e5c7baf68d3ebf1432984b7543365dca58050b` |
 | Update cadence | Review on each authority revision and at least annually before Ramadan; regenerate from a fresh KACST read and a new snapshot commit. No automatic updates or silent extrapolation. |
+| Release manifest | [`release-manifest.json`](release-manifest.json) — revision 1, `previous_revision: null` |
+| Dataset owner | Al-Falaq maintainers (al-falaq core team); KACST/HijriLive remain the cited authority and publisher |
 
 The digest is `sha256` of the newline-joined ISO month starts (60 starts plus a
 sentinel, `12n + 1` entries). It proves the array matches **this package's own**
-data — it is an integrity check, **not authenticity**. Signing, release
-verification and rollback identity belong to the P3 supply-chain workstream.
+data — it is an integrity check, **not authenticity**. Authenticity comes from
+the signed GitHub Release tag referenced by the manifest's `attestation` field;
+core adapters never read a signature, a file or the network.
 
 ## Usage
 
@@ -75,7 +78,23 @@ composer regenerate   # rebuild src/Internal/SaudiStarts.php from the pinned sna
 
 `composer regenerate` reads `data/umm-al-qura-hijri-months-1446-1450.json`,
 appends the sentinel, validates whole Hijri years and 29/30-day months, and
-recomputes the digest. No network access is needed to regenerate. This repo
-does not change core files: `AlFalaq\Data\Hijri\*` and `manifest_key.*` stay
-`reserved` in the core inventory until the PR 9 integration step. The package
+recomputes the digest. It also refuses to rewrite the table if the release
+manifest's values or digest have drifted: a changed authority read requires a
+new dataset revision, never a silent edit under the old identity. No network
+access is needed to regenerate. This repo does not change core files:
+`AlFalaq\Data\Hijri\*` and `manifest_key.*` stay `reserved` in the core
+inventory until the PR 9 integration step.
+
+## Supply chain
+
+`php tools/verify_manifest.php release-manifest.json` checks every required
+manifest field, recomputes `sha256(implode("\n", values))` with no trailing
+newline, and asserts `src/` remains inert (only the generated table and its
+adapter declare classes; nothing on autoload reads a file or reaches the
+network). CI runs it on the static job and every matrix leg. The checked-in
+[`sbom.json`](sbom.json) is a CycloneDX 1.5 inventory of this package and its
+core dependency; the `v*` release workflow verifies both artifacts and uploads
+them to the signed GitHub Release named by the manifest's `attestation`. A
+corrected dataset is a new revision with this one recorded as its predecessor;
+revision 1 remains resolvable for reproducible historical results. The package
 is not tagged in this PR; release tagging is release-prep work.
