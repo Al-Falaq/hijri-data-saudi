@@ -1,5 +1,11 @@
 # al-falaq/hijri-data-saudi
 
+[![CI](https://github.com/Al-Falaq/hijri-data-saudi/actions/workflows/test.yml/badge.svg)](https://github.com/Al-Falaq/hijri-data-saudi/actions/workflows/test.yml)
+[![Version](https://img.shields.io/badge/version-untagged-lightgrey.svg)](https://github.com/Al-Falaq/hijri-data-saudi/tags)
+[![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-777BB4.svg)](https://www.php.net/)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24380406-blue.svg)](https://doi.org/10.5281/zenodo.24380406)
+[![License](https://img.shields.io/github/license/Al-Falaq/hijri-data-saudi.svg)](LICENSE)
+
 Official Umm al-Qura Hijri month starts for `al-falaq/al-falaq`, 1446–1450 AH
 (2024-07-07 to 2029-05-13). This is a separately licensed data package: the
 core's shipped `uqu` calendar stays a **generated table** and is never renamed
